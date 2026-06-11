@@ -16,9 +16,9 @@ const PLANS = [
   },
 ];
 const TRIAL_DAYS = 30;
-const APP_VERSION = '1.0.0';
-const DOWNLOAD_URL = 'https://github.com/vmann0113/byu_photolab/releases';
-const SETUP_FILENAME = 'byU 포토부스 Setup ' + APP_VERSION + '.exe';
+const APP_VERSION = '1.4.0';
+const DOWNLOAD_URL = 'https://github.com/vmann0113/byu_photolab/releases/latest/download/byU-PhotoBooth-Setup.exe';
+const SETUP_FILENAME = 'byU-PhotoBooth-Setup.exe';
 
 /* ----- localStorage 저장소 ("가짜 서버") ----- */
 const SK = { acct: 'byu_sub_account', sub: 'byu_sub_subscription', view: 'byu_sub_view' };

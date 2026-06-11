@@ -45,8 +45,10 @@ function DashboardPage({ go, showToast }) {
     showToast('라이선스 키가 복사되었어요');
   };
   const download = () => {
-    showToast('다운로드 페이지로 이동합니다…');
-    window.open(DOWNLOAD_URL, '_blank');
+    showToast('설치 파일을 받는 중이에요…');
+    const a = document.createElement('a');
+    a.href = DOWNLOAD_URL; a.download = SETUP_FILENAME;
+    document.body.appendChild(a); a.click(); a.remove();
   };
   const logout = async () => { await byuDB.signOut(); go('landing'); };
   const cancel = async () => {

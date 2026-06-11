@@ -566,9 +566,8 @@
       err.style.display='none'; ok.style.display='none';
       if(!code){ err.textContent='코드를 입력해 주세요.'; err.style.display='block'; return; }
       if(!codeValid(code)){ err.textContent='유효하지 않은 코드예요. 구독 후 발급된 코드를 확인하거나 구독을 시작해 주세요.'; err.style.display='block'; return; }
-      ok.textContent='✓ 확인되었어요. 다운로드를 시작합니다…'; ok.style.display='block';
-      var a=document.createElement('a'); a.href=DL_FILE; a.download=''; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ window.open(DL_PAGE,'_blank'); }, 1200);
+      ok.textContent='✓ 확인되었어요. 설치 파일을 받는 중이에요…'; ok.style.display='block';
+      var a=document.createElement('a'); a.href=DL_FILE; a.download='byU-PhotoBooth-Setup.exe'; document.body.appendChild(a); a.click(); a.remove();
     }
   </script>
 </body>
