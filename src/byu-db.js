@@ -42,9 +42,19 @@
     async mySubscription() {
       const u = await this.currentUser();
       if (!u) return null;
-      const { data, error } = await sb.from('subscribers').select('*').eq('id', u.id).single();
+      const { data } = await sb.from('subscribers').select('*').eq('id', u.id).single();
+      if (data) return data;
+      // 행이 없으면 자동 생성 (이전 가입자 / 트리거 누락 대비)
+      const meta = u.user_metadata || {};
+      const ins = {
+        id: u.id, email: u.email,
+        store_name: meta.store_name || '내 매장',
+        plan: meta.plan || 'standard',
+        status: 'trial', license: genLicense(),
+      };
+      const { data: created, error } = await sb.from('subscribers').insert(ins).select().single();
       if (error) return null;
-      return data;
+      return created;
     },
     async updateSubscription(patch) {
       const u = await this.currentUser();
