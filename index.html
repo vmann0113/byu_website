@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>BY.U PHOTO STUDIO — 셀프 포토부스 프로그램 · 장비 대여 · 제작</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --paper:#ffffff; --paper2:#f5f5f7; --card:#ffffff; --ink:#15141a; --ink2:#56545e; --ink3:#9795a0;
+    --line:#ececef; --line2:#dcdce1;
+    --accent:#FF5A4E; --accent2:#e3402f; --accentSoft:#ffe9e6;
+    --plum:#1a1820; --night:#17161c; --gold:#d9a544;
+    --serif:'Montserrat',sans-serif; --sans:'Noto Sans KR',sans-serif; --mono:'JetBrains Mono',monospace;
+    --sh1:0 1px 2px rgba(20,20,30,.05), 0 10px 30px rgba(30,30,45,.06);
+    --sh2:0 24px 60px rgba(25,22,35,.12);
+    --sh3:0 40px 100px rgba(20,18,30,.20);
+    --r:20px;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .eyebrow{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.26em;color:var(--accent);text-transform:uppercase;font-weight:600}
+  h1,h2,h3,h4{font-family:var(--serif);letter-spacing:-.02em}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 28px;border-radius:100px;font-size:15px;font-weight:700;font-family:var(--sans);background:var(--accent);color:#fff;border:none;cursor:pointer;transition:.16s;box-shadow:0 10px 26px rgba(255,90,78,.28);white-space:nowrap}
+  .btn:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,90,78,.34)}
+  .btn:active{transform:translateY(0)}
+  .btn.lg{padding:17px 36px;font-size:16px}
+  .btn.sm{padding:11px 20px;font-size:14px;box-shadow:none}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2);box-shadow:none}
+  .btn.ghost:hover{background:#fff;border-color:var(--ink);transform:translateY(-2px)}
+  .btn.light{background:#fff;color:var(--ink);box-shadow:0 10px 26px rgba(0,0,0,.2)}
+  .btn.light:hover{background:#fff}
+  .btn.outline-light{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3);box-shadow:none}
+  .btn.outline-light:hover{background:rgba(255,255,255,.1)}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:13px}
+  .logo .g{width:44px;height:44px;border:2.5px solid var(--accent);border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:800;font-size:22px;color:var(--accent);transform:rotate(-3deg)}
+  .logo .w b{font-family:var(--serif);font-size:16px;letter-spacing:.02em;font-weight:800;display:block;line-height:1}
+  .logo .w span{font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;color:var(--ink3);margin-top:5px;display:block}
+  .nav-links{display:flex;align-items:center;gap:32px}
+  .nav-links a{font-size:14.5px;color:var(--ink2);font-weight:500;transition:.15s;position:relative}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:16px}
+
+  /* marquee bar */
+  .marquee{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap}
+  .marquee .track{display:inline-block;padding:10px 0;font-family:var(--mono);font-size:12px;letter-spacing:.14em;animation:marq 26s linear infinite}
+  .marquee .track span{margin:0 26px;opacity:.85}
+  .marquee .track .dot{color:var(--accent);opacity:1}
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* hero photo strip */
+  .herovis{position:relative;justify-self:center;display:flex;align-items:center;justify-content:center}
+  .strip{position:relative;width:176px;background:#fff;padding:12px 12px 16px;border-radius:6px;box-shadow:var(--sh3);transform:rotate(-5deg);animation:floaty 6.5s ease-in-out infinite;z-index:2}
+  .strip2{position:absolute;width:176px;height:90%;background:#fff;border-radius:6px;box-shadow:var(--sh2);transform:rotate(6deg);top:6%;z-index:1;opacity:.8}
+  .strip .cut{aspect-ratio:1/0.66;border-radius:3px;margin-bottom:7px;position:relative;overflow:hidden}
+  .strip .cut::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 10%,rgba(255,255,255,.35),transparent 55%)}
+  .strip .cut.c1{background:linear-gradient(150deg,#ff8a7a,#ff5a4e)}
+  .strip .cut.c2{background:linear-gradient(150deg,#3a4668,#1d2236)}
+  .strip .cut.c3{background:linear-gradient(150deg,#ffd0a8,#ff9e6d)}
+  .strip .cut.c4{background:linear-gradient(150deg,#2a2740,#15131f)}
+  .strip .cap{text-align:center;font-family:var(--serif);font-weight:800;font-size:12px;letter-spacing:.22em;color:var(--ink);padding-top:5px}
+  .strip .cap small{display:block;font-family:var(--mono);font-weight:400;font-size:8.5px;letter-spacing:.2em;color:var(--ink3);margin-top:4px}
+  @keyframes floaty{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-14px)}}
+
+  /* hero */
+  .hero{position:relative;padding:56px 0 72px;overflow:hidden}
+  .hero::before{content:'';position:absolute;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,78,.16),transparent 62%);top:-360px;right:-220px;z-index:0}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center;min-height:480px}
+  .hero h1{font-weight:900;font-size:54px;line-height:1.08;margin-top:22px;letter-spacing:-.025em;text-wrap:balance}
+  .hero h1 .ac{color:var(--accent)}
+  .hero h1 .br-en{font-style:italic;color:var(--accent);letter-spacing:0}
+  .hero .lead{font-size:18.5px;color:var(--ink2);margin-top:24px;max-width:31em;text-wrap:pretty}
+  .hero-cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .hero-trust{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13.5px;color:var(--ink3)}
+  .hero-trust b{color:var(--ink2);font-weight:600}
+
+  .heroH{}
+  /* hero kiosk visual (legacy, unused) */
+  .kioskv{display:none}
+  .floatcard{position:absolute;background:#fff;border-radius:15px;padding:13px 16px;box-shadow:var(--sh2);display:flex;align-items:center;gap:11px;font-size:13px;font-weight:600;z-index:2}
+  .floatcard .ic{width:30px;height:30px;border-radius:9px;background:var(--accentSoft);color:var(--accent2);display:flex;align-items:center;justify-content:center}
+  .floatcard.f1{top:42px;left:-26px}.floatcard.f2{bottom:64px;right:-30px}
+
+  /* generic section */
+  .sec{padding:92px 0}
+  .sec.tight{padding:70px 0}
+  .sec-head{max-width:660px}
+  .sec-head.center{margin:0 auto;text-align:center}
+  .sec-head h2{font-weight:800;font-size:42px;margin-top:14px;line-height:1.1}
+  .sec-head p{font-size:17px;color:var(--ink2);margin-top:16px;text-wrap:pretty}
+
+  /* business areas */
+  .biz{padding:92px 0;background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .biz-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:54px}
+  .bcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;transition:.18s;overflow:hidden;display:flex;flex-direction:column;min-height:230px}
+  .bcard:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--line2)}
+  .bcard .num{font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.12em}
+  .bcard .ic{width:54px;height:54px;border-radius:15px;background:var(--night);color:#fff;display:flex;align-items:center;justify-content:center;margin:14px 0 18px}
+  .bcard h3{font-weight:800;font-size:23px;letter-spacing:-.01em}
+  .bcard p{font-size:14.5px;color:var(--ink2);margin-top:10px;flex:1}
+  .bcard .go{margin-top:20px;font-size:14px;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:7px;transition:.15s}
+  .bcard:hover .go{gap:11px}
+  .bcard.feat{background:linear-gradient(165deg,#fff,#fff5f3);border:1.5px solid var(--accent)}
+  .bcard.feat .ic{background:var(--accent)}
+  .bcard .badge{position:absolute;top:22px;right:22px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;padding:5px 12px;border-radius:100px}
+
+  /* program feature */
+  .prog{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .prog-visual{position:relative;aspect-ratio:4/3.2;border-radius:24px;background:radial-gradient(120% 100% at 70% 0%,#2a3350,#14110e);box-shadow:var(--sh3);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .prog-visual .ph{color:rgba(255,255,255,.4);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-align:center;padding:0 30px;line-height:1.7}
+  .feat-list{list-style:none;margin:26px 0 32px;display:flex;flex-direction:column;gap:0}
+  .feat-list li{display:flex;gap:15px;align-items:flex-start;padding:17px 0;border-bottom:1px solid var(--line)}
+  .feat-list li:last-child{border-bottom:none}
+  .feat-list .fi{width:38px;height:38px;flex-shrink:0;border-radius:11px;background:var(--accentSoft);color:var(--accent2);display:flex;align-items:center;justify-content:center}
+  .feat-list b{font-size:16px;display:block}
+  .feat-list span{font-size:14px;color:var(--ink2)}
+  .price-tag{display:inline-flex;align-items:baseline;gap:8px;margin-bottom:6px}
+  .price-tag .amt{font-family:var(--serif);font-weight:800;font-size:34px}
+  .price-tag .per{font-size:15px;color:var(--ink3)}
+
+  /* portfolio gallery */
+  .gal{padding:92px 0;background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .gal-filters{display:flex;gap:9px;flex-wrap:wrap;margin-top:46px}
+  .gfilt{padding:9px 18px;border-radius:100px;font-size:13.5px;font-weight:600;font-family:var(--sans);background:transparent;border:1.5px solid var(--line2);color:var(--ink2);cursor:pointer;transition:.15s}
+  .gfilt:hover{border-color:var(--ink);color:var(--ink)}
+  .gfilt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+  .gcard{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3.4;cursor:pointer;background:#222;box-shadow:var(--sh1);transition:.2s}
+  .gcard:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+  .gcard.tall{aspect-ratio:4/5.4}
+  .gcard .img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-align:center;padding:0 18px;line-height:1.7}
+  .gcard .img.g1{background:linear-gradient(155deg,#ff8a7a,#e3402f)}
+  .gcard .img.g2{background:linear-gradient(155deg,#3a4668,#181d2e)}
+  .gcard .img.g3{background:linear-gradient(155deg,#ffce9e,#ff7a4e)}
+  .gcard .img.g4{background:linear-gradient(155deg,#48415e,#221d33)}
+  .gcard .img.g5{background:linear-gradient(155deg,#ffb1a6,#ff5a4e)}
+  .gcard .img.g6{background:linear-gradient(155deg,#2b3350,#14110e)}
+  .gcard .ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,12,.78) 0%,rgba(10,8,12,.1) 45%,transparent 70%);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;opacity:1}
+  .gcard .tag{align-self:flex-start;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);padding:5px 11px;border-radius:100px;margin-bottom:10px}
+  .gcard h4{color:#fff;font-weight:800;font-size:18px;letter-spacing:-.01em}
+  .gcard p{color:rgba(255,255,255,.75);font-size:13px;margin-top:5px}
+  .gcard .plus{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;opacity:0;transform:scale(.8);transition:.2s}
+  .gcard:hover .plus{opacity:1;transform:scale(1)}
+  .gal-cta{text-align:center;margin-top:40px}
+
+  /* download (dark) */
+  .dl{padding:96px 0;background:var(--night);color:#fff;position:relative;overflow:hidden}
+  .dl::before{content:'';position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,78,.32),transparent 64%);top:-260px;left:-120px}
+  .dl .sec-head h2{color:#fff}
+  .dl .sec-head p{color:rgba(255,255,255,.66)}
+  .dl-cards{position:relative;max-width:820px;margin:50px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .dlc{border-radius:22px;padding:36px;text-align:center;display:flex;flex-direction:column}
+  .dlc.a{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13)}
+  .dlc.b{background:linear-gradient(165deg,rgba(255,90,78,.18),rgba(255,90,78,.06));border:1.5px solid rgba(255,90,78,.45)}
+  .dlc .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+  .dlc h3{font-weight:800;font-size:23px;margin:13px 0 9px}
+  .dlc p{font-size:14px;color:rgba(255,255,255,.62);margin-bottom:24px;flex:1;line-height:1.6}
+  .dl-meta{position:relative;text-align:center;color:rgba(255,255,255,.4);font-size:12.5px;margin-top:26px;font-family:var(--mono);letter-spacing:.06em}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .about-photo{aspect-ratio:4/4.4;border-radius:24px;background:linear-gradient(150deg,#f1f1f4,#e4e4ea);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;color:var(--ink3);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-align:center;padding:0 24px;line-height:1.7;box-shadow:var(--sh1)}
+  .about-body h2{font-weight:800;font-size:36px;line-height:1.15;margin:14px 0 18px}
+  .about-body p{font-size:16px;color:var(--ink2);margin-bottom:15px}
+  .mini-stats{display:flex;gap:40px;margin-top:30px}
+  .mini-stats .s b{font-family:var(--serif);font-weight:800;font-size:26px;display:block;line-height:1}
+  .mini-stats .s span{font-size:13px;color:var(--ink3);margin-top:7px;display:block}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:50px;align-items:start}
+  .inq-list{display:flex;flex-direction:column;gap:12px}
+  .inq{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;transition:.16s}
+  .inq:hover{border-color:var(--accent);transform:translateX(4px)}
+  .inq .ic{width:46px;height:46px;flex-shrink:0;border-radius:12px;background:var(--accentSoft);color:var(--accent2);display:flex;align-items:center;justify-content:center}
+  .inq b{font-size:16.5px}.inq p{font-size:13.5px;color:var(--ink2)}
+  .inq .arr{margin-left:auto;color:var(--ink3)}
+  .contact-card{background:var(--night);color:#fff;border-radius:22px;padding:36px;box-shadow:var(--sh2)}
+  .contact-card h3{font-weight:800;font-size:22px;margin-bottom:22px}
+  .cc-row{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .cc-row:last-child{border-bottom:none}
+  .cc-row .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.45);text-transform:uppercase}
+  .cc-row .v{font-size:17px;font-weight:700;margin-top:5px}
+
+  /* footer */
+  .foot{background:var(--paper2);border-top:1px solid var(--line);padding:54px 0 60px}
+  .foot-in{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .foot .cc{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-top:18px}
+  .foot-links{display:flex;gap:56px;flex-wrap:wrap}
+  .foot-col h5{font-size:11.5px;font-family:var(--mono);letter-spacing:.16em;color:var(--ink3);text-transform:uppercase;margin-bottom:15px}
+  .foot-col a{display:block;font-size:14.5px;color:var(--ink2);margin-bottom:11px}
+  .foot-col a:hover{color:var(--accent)}
+
+  @media(max-width:820px){
+    .hero-grid,.prog,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .hero h1{font-size:42px}
+    .biz-grid,.dl-cards{grid-template-columns:1fr}
+    .sec-head h2{font-size:31px}
+    .nav-links{display:none}
+    .kioskv{width:280px}
+    .mini-stats{gap:26px}
+  }
+</style>
+</head>
+<body>
+  <template id="__bundler_thumbnail">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#f6f1ea"/>
+      <rect x="28" y="23" width="44" height="54" rx="8" fill="none" stroke="#FF5A4E" stroke-width="4"/>
+      <text x="50" y="61" font-family="Montserrat, sans-serif" font-size="34" font-style="italic" font-weight="800" fill="#FF5A4E" text-anchor="middle">b</text>
+    </svg>
+  </template>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="track">
+      <span class="dot">●</span><span>30일 무료 체험</span><span class="dot">●</span><span>셀프 포토부스 프로그램 구독</span><span class="dot">●</span><span>장비 대여·제작·행사 문의</span><span class="dot">●</span><span>DSLR 고화질 인화</span><span class="dot">●</span><span>AR 소품 · 자동 업데이트</span>
+      <span class="dot">●</span><span>30일 무료 체험</span><span class="dot">●</span><span>셀프 포토부스 프로그램 구독</span><span class="dot">●</span><span>장비 대여·제작·행사 문의</span><span class="dot">●</span><span>DSLR 고화질 인화</span><span class="dot">●</span><span>AR 소품 · 자동 업데이트</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo">
+        <div class="g">b</div>
+        <div class="w"><b>바이유 포토스튜디오</b><span>BY.U&nbsp;PHOTO&nbsp;STUDIO</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#biz">사업분야</a>
+        <a href="#portfolio">대여 사례</a>
+        <a href="#program">프로그램 구독</a>
+        <a href="#download">다운로드</a>
+        <a href="#contact">문의</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn sm ghost" href="#download">다운로드</a>
+        <a class="btn sm" href="subscribe.html">구독 시작</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">BY.U PHOTO STUDIO · Self Photo Booth</span>
+        <h1>포토부스 사업,<br>시작부터 운영까지<br><span class="ac">한 곳에서.</span></h1>
+        <p class="lead">셀프 포토부스 <strong>프로그램 구독</strong>을 중심으로 장비 대여·제작·행사까지. 매장 운영에 필요한 모든 것을 바이유가 함께합니다.</p>
+        <div class="hero-cta">
+          <a class="btn lg" href="subscribe.html">30일 무료로 시작</a>
+          <a class="btn ghost lg" href="#download">프로그램 다운로드</a>
+        </div>
+        <div class="hero-trust">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><path d="M5 12l5 5L20 6"/></svg>
+          <span><b>카드 등록 없이</b> 오늘 바로 설치 · Windows 전용</span>
+        </div>
+      </div>
+      <div class="herovis">
+        <div class="strip2"></div>
+        <div class="strip">
+          <div class="cut c1"></div>
+          <div class="cut c2"></div>
+          <div class="cut c3"></div>
+          <div class="cut c4"></div>
+          <div class="cap">BY.U PHOTO<small>SELF STUDIO</small></div>
+        </div>
+        <div class="floatcard f1"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V4h10v4M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg></span>즉석 4×6 인화</div>
+        <div class="floatcard f2"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM19 14v6M17 19h3"/></svg></span>QR 사진 공유</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BUSINESS AREAS -->
+  <section class="biz" id="biz">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Business</span>
+        <h2>네 가지 사업분야</h2>
+        <p>프로그램 구독을 중심으로 포토부스 사업의 전 영역을 함께합니다.</p>
+      </div>
+      <div class="biz-grid">
+        <a class="bcard feat" href="subscribe.html">
+          <span class="badge">MAIN</span>
+          <div class="num">01</div>
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>프로그램 구독서비스</h3>
+          <p>셀프 포토부스 촬영 프로그램을 구독형으로. 촬영·인화·QR 공유·AR 꾸미기·원격 관리까지 한 번에. 30일 무료 체험.</p>
+          <span class="go">구독 시작하기 →</span>
+        </a>
+        <a class="bcard" href="#contact">
+          <div class="num">02</div>
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+          <h3>장비 대여</h3>
+          <p>행사·팝업·매장에 셀프 포토부스 장비를 단기/장기로 대여합니다. 설치와 운영 지원까지 함께 제공합니다.</p>
+          <span class="go">대여 문의 →</span>
+        </a>
+        <a class="bcard" href="#contact">
+          <div class="num">03</div>
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3 3M3 21l3.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L3 21z"/></svg></div>
+          <h3>제작 문의</h3>
+          <p>매장 컨셉과 공간에 맞춘 셀프 포토부스 부스·조명·키오스크를 맞춤 제작합니다. 사양·견적 상담을 도와드려요.</p>
+          <span class="go">제작 상담 →</span>
+        </a>
+        <a class="bcard" href="#contact">
+          <div class="num">04</div>
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 20l-4.9 2.6.9-5.5-4-3.9 5.5-.8L12 2z"/></svg></div>
+          <h3>기타 행사 문의</h3>
+          <p>웨딩·기업 행사·팝업스토어 등 출장 포토부스 운영. 행사 규모와 컨셉에 맞춰 구성해 드립니다.</p>
+          <span class="go">행사 문의 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO GALLERY -->
+  <section class="gal" id="portfolio">
+    <div class="wrap">
+      <div class="gal-head">
+        <div class="sec-head" style="margin:0">
+          <span class="eyebrow">Portfolio</span>
+          <h2>대여 사례</h2>
+          <p>웨딩·기업 행사·팝업·매장까지, 바이유의 포토부스가 함께한 현장입니다.</p>
+        </div>
+        <div class="gal-filters" id="galFilters">
+          <button class="gfilt on" data-f="all">전체</button>
+          <button class="gfilt" data-f="wedding">웨딩</button>
+          <button class="gfilt" data-f="corp">기업·행사</button>
+          <button class="gfilt" data-f="popup">팝업·매장</button>
+        </div>
+      </div>
+      <div class="gal-grid" id="galGrid">
+        <div class="gcard" data-cat="wedding"><div class="img g1">대여 사례 사진 ①</div><div class="plus">+</div><div class="ov"><span class="tag">Wedding</span><h4>가든 웨딩 포토부스</h4><p>아웃도어 예식 · 하루 운영</p></div></div>
+        <div class="gcard" data-cat="corp"><div class="img g2">대여 사례 사진 ②</div><div class="plus">+</div><div class="ov"><span class="tag">Corporate</span><h4>기업 출시 행사</h4><p>브랜드 맞춤 프레임 제작</p></div></div>
+        <div class="gcard" data-cat="popup"><div class="img g3">대여 사례 사진 ③</div><div class="plus">+</div><div class="ov"><span class="tag">Pop-up</span><h4>성수 팝업스토어</h4><p>2주간 장기 대여</p></div></div>
+        <div class="gcard" data-cat="popup"><div class="img g4">대여 사례 사진 ④</div><div class="plus">+</div><div class="ov"><span class="tag">Store</span><h4>카페 상설 부스</h4><p>매장 인테리어 맞춤</p></div></div>
+        <div class="gcard" data-cat="wedding"><div class="img g5">대여 사례 사진 ⑤</div><div class="plus">+</div><div class="ov"><span class="tag">Wedding</span><h4>스모드 웨딩홀</h4><p>하가원 출장 설치</p></div></div>
+        <div class="gcard" data-cat="corp"><div class="img g6">대여 사례 사진 ⑥</div><div class="plus">+</div><div class="ov"><span class="tag">Corporate</span><h4>연말 시상식</h4><p>단체 촬영 · 즉석 인화</p></div></div>
+      </div>
+      <p style="text-align:center;color:var(--ink3);font-size:13px;margin-top:22px">※ 예시 이미지입니다 — 실제 현장 사진을 주시면 그대로 교체해 드립니다.</p>
+      <div class="gal-cta"><a class="btn ghost lg" href="#contact">대여 문의하기 →</a></div>
+    </div>
+  </section>
+
+  <!-- PROGRAM (MAIN) -->
+  <section class="sec" id="program">
+    <div class="wrap prog">
+      <div>
+        <span class="eyebrow">Subscription Software</span>
+        <h2 style="font-weight:800;font-size:40px;margin:14px 0 0;line-height:1.1">매장을 켜는<br>전용 프로그램</h2>
+        <p style="font-size:17px;color:var(--ink2);margin-top:16px">설치 한 번이면 포토부스가 완성됩니다. 운영에 필요한 기능을 구독형으로 제공하고, 새 기능은 자동 업데이트로 도착해요.</p>
+        <ul class="feat-list">
+          <li><span class="fi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.3"/></svg></span><div><b>셀프 촬영 · 즉석 인화</b><span>인원 선택부터 4×6 인화까지 손님이 혼자서</span></div></li>
+          <li><span class="fi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M5 8a9 9 0 0 1 14 0M5 16a9 9 0 0 0 14 0"/></svg></span><div><b>AR 소품 · 꾸미기</b><span>실시간 필터와 프레임·스티커 (옵션·유료화 가능)</span></div></li>
+          <li><span class="fi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.5 1.5 3.5 3.5 0 0 1 .5 7"/><path d="M12 12v8m0 0 3-3m-3 3-3-3"/></svg></span><div><b>원격 관리 · 자동 업데이트</b><span>전 매장 상태를 콘솔에서, 새 버전은 자동 배포</span></div></li>
+        </ul>
+        <div class="price-tag"><span class="amt">₩89,000~</span><span class="per">/ 월 · 매장 1대</span></div>
+        <div style="font-size:13.5px;color:var(--ink3);margin-bottom:22px">첫 30일 무료 · 카드 등록 없이 시작</div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a class="btn" href="subscribe.html">구독 자세히 보기</a>
+          <a class="btn ghost" href="#download">다운로드</a>
+        </div>
+      </div>
+      <div class="prog-visual">
+        <div class="ph">프로그램 화면 캡처<br>(키오스크 촬영·꾸미기 화면)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="dl" id="download">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Download</span>
+        <h2>프로그램 다운로드</h2>
+        <p>라이선스 코드가 있으면 바로 받아 설치하세요. 아직 없으시다면 30일 무료 구독으로 시작할 수 있어요.</p>
+      </div>
+      <div class="dl-cards">
+        <div class="dlc a">
+          <div class="k">For License Holders</div>
+          <h3>라이선스 코드로 받기</h3>
+          <p>발급받은 코드를 입력하면 설치 파일을 바로 다운로드합니다.</p>
+          <button class="btn light lg" style="width:100%" onclick="openDownloadModal()">라이선스 코드 입력</button>
+        </div>
+        <div class="dlc b">
+          <div class="k">No Code Yet</div>
+          <h3>구독하고 받기</h3>
+          <p>30일 무료 체험으로 시작하고, 발급된 코드로 다운로드하세요.</p>
+          <a class="btn lg" style="width:100%" href="subscribe.html">30일 무료 구독</a>
+        </div>
+      </div>
+      <div class="dl-meta">Windows 10/11 · 약 95MB · byU-PhotoBooth-Setup.exe</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo">회사·작업 사진<br>(부스 제작 현장 또는 팀 사진)</div>
+      <div class="about-body">
+        <span class="eyebrow">About</span>
+        <h2>하드웨어와 소프트웨어를<br>모두 다루는 포토부스 전문</h2>
+        <p>바이유 포토스튜디오는 셀프 포토부스 장비를 직접 제작하고, 그 위에서 돌아가는 촬영 프로그램까지 자체 개발합니다. 그래서 카메라·프린터·부스와 소프트웨어가 한 몸처럼 맞물립니다.</p>
+        <p style="color:var(--ink3);font-size:14.5px">※ 회사 소개 문구는 예시입니다 — 설립 배경·연혁·강점을 알려주시면 그대로 반영하겠습니다.</p>
+        <div class="mini-stats">
+          <div class="s"><b>DSLR</b><span>고화질 촬영·인화</span></div>
+          <div class="s"><b>구독형</b><span>자동 업데이트</span></div>
+          <div class="s"><b>원스톱</b><span>대여·제작·행사</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec tight" id="contact" style="background:var(--paper2);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Contact</span>
+        <h2>무엇이든 문의하세요</h2>
+        <p>구독·대여·제작·행사 — 사업분야별로 편하게 연락 주세요.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="inq-list">
+          <a class="inq" href="subscribe.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><b>프로그램 구독</b><p>30일 무료 체험·요금 안내</p></div><span class="arr">→</span></a>
+          <a class="inq" href="#contact"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>장비 대여</b><p>행사·팝업·매장 단기/장기</p></div><span class="arr">→</span></a>
+          <a class="inq" href="#contact"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3 3M3 21l3.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L3 21z"/></svg></span><div><b>제작 문의</b><p>맞춤 부스·키오스크 제작</p></div><span class="arr">→</span></a>
+          <a class="inq" href="#contact"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 20l-4.9 2.6.9-5.5-4-3.9 5.5-.8L12 2z"/></svg></span><div><b>기타 행사 문의</b><p>웨딩·기업행사·팝업 출장</p></div><span class="arr">→</span></a>
+        </div>
+        <div class="contact-card">
+          <h3>연락처</h3>
+          <div class="cc-row"><div class="k">전화</div><div class="v">000-0000-0000</div></div>
+          <div class="cc-row"><div class="k">이메일</div><div class="v">hello@byu.studio</div></div>
+          <div class="cc-row"><div class="k">인스타그램</div><div class="v">@byu.photostudio</div></div>
+          <div class="cc-row"><div class="k">운영시간</div><div class="v">평일 10:00 – 19:00</div></div>
+          <p style="font-size:12.5px;color:rgba(255,255,255,.4);margin-top:16px">※ 연락처는 예시입니다 — 실제 정보로 교체해 드려요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <div class="logo">
+          <div class="g">b</div>
+          <div class="w"><b>바이유 포토스튜디오</b><span>BY.U&nbsp;PHOTO&nbsp;STUDIO</span></div>
+        </div>
+        <div class="cc">© 2026 바이유 포토스튜디오 · BY.U PHOTO STUDIO</div>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>사업분야</h5>
+          <a href="subscribe.html">프로그램 구독</a>
+          <a href="#contact">장비 대여</a>
+          <a href="#contact">제작 문의</a>
+          <a href="#contact">행사 문의</a>
+        </div>
+        <div class="foot-col">
+          <h5>프로그램</h5>
+          <a href="#download">다운로드</a>
+          <a href="subscribe.html">무료 체험</a>
+          <a href="subscribe.html">요금 안내</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DOWNLOAD MODAL -->
+  <div id="dlModal" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(20,17,14,.62);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:24px">
+    <div style="background:var(--card);border-radius:24px;max-width:450px;width:100%;padding:38px;box-shadow:var(--sh3);position:relative">
+      <div class="eyebrow">License Download</div>
+      <h3 style="font-weight:800;font-size:25px;margin:10px 0 7px">라이선스 코드 입력</h3>
+      <p style="font-size:14px;color:var(--ink2);margin-bottom:20px">마스터 코드 또는 구독 시 발급된 코드를 입력하세요.</p>
+      <input id="dlCode" placeholder="BYU-XXXX-XXXX-XXXX" autocomplete="off" style="width:100%;padding:15px 17px;border:1.5px solid var(--line2);border-radius:13px;font-size:16px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);outline:none" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--line2)'" onkeydown="if(event.key==='Enter')tryDownload()">
+      <div id="dlErr" style="display:none;color:#c0392b;font-size:13.5px;margin-top:12px;background:#fdecea;border:1px solid #f5c4be;padding:11px 14px;border-radius:11px"></div>
+      <div id="dlOk" style="display:none;color:#1f9d57;font-size:14px;margin-top:12px;background:#e9f7ef;border:1px solid #b6e3c9;padding:12px 14px;border-radius:11px;font-weight:600"></div>
+      <button class="btn lg" style="width:100%;margin-top:20px" onclick="tryDownload()">다운로드</button>
+      <div style="text-align:center;margin-top:16px;font-size:13.5px;color:var(--ink2)">코드가 없으시다면? <a href="subscribe.html" style="color:var(--accent);font-weight:700">30일 무료 구독</a></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="src/byu-db.js"></script>
+
+  <script>
+    /* 대여 사례 — Supabase 에서 로드 (있으면 정적 카드 대체) */
+    (function(){
+      if(!window.byuDB) return;
+      var CAT_LABEL = { wedding:'Wedding', corp:'Corporate', popup:'Pop-up', social:'Social', store:'Store' };
+      byuDB.listPortfolio(false).then(function(rows){
+        if(!rows || !rows.length) return;   // 비어있으면 예시 카드 유지
+        var grid = document.getElementById('galGrid');
+        if(!grid) return;
+        grid.innerHTML = rows.map(function(r){
+          var bg = r.image_url
+            ? 'background-image:url('+r.image_url+');background-size:cover;background-position:center'
+            : '';
+          var cls = r.image_url ? 'img' : 'img g1';
+          return '<div class="gcard" data-cat="'+(r.category||'social')+'">'
+            + '<div class="'+cls+'" style="'+bg+'"></div>'
+            + '<div class="plus">+</div>'
+            + '<div class="ov"><span class="tag">'+(CAT_LABEL[r.category]||'Photo')+'</span>'
+            + '<h4>'+escapeHtml(r.title||'')+'</h4>'
+            + (r.subtitle?'<p>'+escapeHtml(r.subtitle)+'</p>':'')
+            + '</div></div>';
+        }).join('');
+      }).catch(function(e){ console.warn('portfolio load:', e.message); });
+      function escapeHtml(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    })();
+  </script>
+
+  <script>
+    /* 포트폴리오 필터 */
+    (function(){
+      var fbar=document.getElementById('galFilters');
+      if(!fbar) return;
+      fbar.addEventListener('click',function(e){
+        var b=e.target.closest('.gfilt'); if(!b) return;
+        fbar.querySelectorAll('.gfilt').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        var f=b.dataset.f;
+        document.querySelectorAll('#galGrid .gcard').forEach(function(c){
+          c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    /* ===== 다운로드 라이선스 게이트 =====
+       마스터 코드 또는 구독 발급 코드(BYU-XXXX-XXXX-XXXX)로 실제 설치파일 다운로드. */
+    var MASTER_CODES = ['BYU-MASTER-2026'];   // ← 마스터 코드 (원하는 값으로 수정)
+    var DL_FILE = 'https://github.com/vmann0113/byu_photolab/releases/latest/download/byU-PhotoBooth-Setup.exe';
+    var DL_PAGE = 'https://github.com/vmann0113/byu_photolab/releases/latest';
+    var SUB_KEY = 'byu_sub_subscription';
+
+    function openDownloadModal(){ document.getElementById('dlModal').style.display='flex'; setTimeout(function(){var i=document.getElementById('dlCode'); if(i) i.focus();},60); }
+    function closeDownloadModal(){ document.getElementById('dlModal').style.display='none'; }
+    document.getElementById('dlModal').addEventListener('click', function(e){ if(e.target===this) closeDownloadModal(); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDownloadModal(); });
+
+    function codeValid(code){
+      if(MASTER_CODES.indexOf(code)>=0) return true;
+      if(/^BYU-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) return true;
+      try{ var s=JSON.parse(localStorage.getItem(SUB_KEY)||'null'); if(s&&s.license===code) return true; }catch(e){}
+      return false;
+    }
+    function tryDownload(){
+      var code=(document.getElementById('dlCode').value||'').trim().toUpperCase();
+      var err=document.getElementById('dlErr'), ok=document.getElementById('dlOk');
+      err.style.display='none'; ok.style.display='none';
+      if(!code){ err.textContent='코드를 입력해 주세요.'; err.style.display='block'; return; }
+      if(!codeValid(code)){ err.textContent='유효하지 않은 코드예요. 구독 후 발급된 코드를 확인하거나 구독을 시작해 주세요.'; err.style.display='block'; return; }
+      ok.textContent='✓ 확인되었어요. 다운로드를 시작합니다…'; ok.style.display='block';
+      var a=document.createElement('a'); a.href=DL_FILE; a.download=''; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ window.open(DL_PAGE,'_blank'); }, 1200);
+    }
+  </script>
+</body>
+</html>

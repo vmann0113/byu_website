@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>바이유 포토스튜디오 — 관리자</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --paper:#fff; --paper2:#f5f5f7; --ink:#15141a; --ink2:#56545e; --ink3:#9795a0;
+    --line:#ececef; --line2:#dcdce1; --accent:#FF5A4E; --accent2:#e3402f; --accentSoft:#ffe9e6;
+    --dark:#14110e; --ok:#1f9d57;
+    --serif:'Montserrat',sans-serif; --sans:'Noto Sans KR',sans-serif; --mono:'JetBrains Mono',monospace;
+    --sh:0 18px 50px rgba(60,40,25,.10);
+  }
+  body{background:var(--paper2);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:var(--mono)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:100px;font-size:14px;font-weight:700;font-family:var(--sans);background:var(--accent);color:#fff;border:none;cursor:pointer;transition:.15s;white-space:nowrap}
+  .btn:hover{background:var(--accent2)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
+  .btn.ghost:hover{background:#fff}
+  .btn.sm{padding:8px 14px;font-size:13px}
+  .btn.dark{background:var(--dark)}
+  input,select,textarea{width:100%;padding:11px 13px;background:#fff;border:1.5px solid var(--line2);border-radius:10px;font-size:14px;font-family:inherit;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accentSoft)}
+  label.fl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase;display:block;margin-bottom:6px}
+
+  /* top bar */
+  .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .top-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:11px}
+  .logo .g{width:36px;height:36px;border:2.5px solid var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:800;font-size:17px;color:var(--accent);transform:rotate(-3deg)}
+  .logo b{font-family:var(--serif);font-size:15px;letter-spacing:.02em}
+  .logo .adm{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-left:4px}
+  .who{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink2)}
+
+  /* login */
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:36px}
+  .login-card{width:100%;max-width:400px}
+  .login-card h1{font-family:var(--serif);font-weight:800;font-size:24px;margin:14px 0 6px}
+  .login-card p{font-size:13.5px;color:var(--ink2);margin-bottom:20px}
+  .field{margin-bottom:14px}
+  .err{background:#fdecea;border:1px solid #f5c4be;color:#c0392b;font-size:13px;padding:10px 13px;border-radius:9px;margin:6px 0}
+  .ok{background:#e9f7ef;border:1px solid #b6e3c9;color:var(--ok);font-size:13px;padding:10px 13px;border-radius:9px;margin:6px 0}
+
+  /* layout */
+  .page{padding:32px 0 80px}
+  .tabs{display:flex;gap:8px;margin-bottom:24px}
+  .tab{padding:9px 18px;border-radius:100px;font-size:14px;font-weight:600;background:transparent;border:1.5px solid var(--line2);color:var(--ink2);cursor:pointer}
+  .tab.on{background:var(--dark);border-color:var(--dark);color:#fff}
+  .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .sec-h h2{font-family:var(--serif);font-weight:800;font-size:24px}
+
+  /* portfolio admin */
+  .pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .pf{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(40,30,20,.05)}
+  .pf .thumb{aspect-ratio:4/3;background:linear-gradient(150deg,#ff8a7a,#e3402f);background-size:cover;background-position:center;position:relative}
+  .pf .tag{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);padding:4px 9px;border-radius:100px}
+  .pf .b{padding:14px}
+  .pf h4{font-size:15px;font-weight:700}
+  .pf p{font-size:12.5px;color:var(--ink2);margin-top:3px}
+  .pf .row{display:flex;gap:8px;margin-top:12px;align-items:center}
+  .pf .toggle{font-size:11.5px;font-family:var(--mono);padding:4px 9px;border-radius:100px;cursor:pointer;border:1px solid var(--line2);background:#fff}
+  .pf .toggle.pub{background:#e9f7ef;color:var(--ok);border-color:#b6e3c9}
+  .pf .del{margin-left:auto;font-size:12px;color:#c0392b;background:none;border:none;cursor:pointer}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:12px 14px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);background:var(--paper2)}
+  tr:last-child td{border-bottom:none}
+  .badge{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:100px}
+  .badge.trial{background:#fff4e6;color:#c98a1a}
+  .badge.active{background:#e9f7ef;color:var(--ok)}
+  .badge.canceled{background:#f1f1f4;color:var(--ink3)}
+
+  .drop{border:2px dashed var(--line2);border-radius:12px;padding:18px;text-align:center;color:var(--ink3);font-size:13px;cursor:pointer;background:#fff}
+  .drop.has{border-color:var(--accent);color:var(--ink)}
+  .modal-bg{position:fixed;inset:0;background:rgba(20,17,14,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px;z-index:50}
+  .modal-bg.show{display:flex}
+  .modal{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:30px;box-shadow:var(--sh);max-height:90vh;overflow:auto}
+  .muted{color:var(--ink3);font-size:12.5px}
+  .empty{padding:50px 20px;text-align:center;color:var(--ink3);font-size:14px;border:1px dashed var(--line2);border-radius:14px;background:#fff}
+</style>
+</head>
+<body>
+  <!-- 로그인 화면 -->
+  <div id="loginView" class="login-wrap">
+    <div class="card login-card">
+      <div class="logo"><div class="g">b</div><b>바이유 포토스튜디오</b></div>
+      <h1>관리자 로그인</h1>
+      <p>대여 사례·구독자를 관리합니다. 등록된 관리자 계정만 접근할 수 있어요.</p>
+      <div class="field"><label class="fl">이메일</label><input id="liEmail" type="email" placeholder="admin@byu.kr"></div>
+      <div class="field"><label class="fl">비밀번호</label><input id="liPw" type="password"></div>
+      <div id="liMsg"></div>
+      <button class="btn dark" style="width:100%;margin-top:8px" onclick="doLogin()">로그인</button>
+      <p class="muted" style="margin-top:14px;line-height:1.6">
+        계정이 없으세요? Supabase 대시보드 → Authentication → Add user 로 만들거나,
+        구독 페이지에서 가입 후 관리자로 등록하세요.
+      </p>
+    </div>
+  </div>
+
+  <!-- 어드민 본문 -->
+  <div id="adminView" style="display:none">
+    <div class="top"><div class="wrap top-in">
+      <div class="logo"><div class="g">b</div><b>바이유 포토스튜디오</b><span class="adm">ADMIN</span></div>
+      <div class="who"><span id="whoEmail"></span><button class="btn ghost sm" onclick="doLogout()">로그아웃</button></div>
+    </div></div>
+
+    <div class="wrap page">
+      <div class="tabs">
+        <button class="tab on" data-tab="portfolio" onclick="switchTab('portfolio')">대여 사례</button>
+        <button class="tab" data-tab="subs" onclick="switchTab('subs')">구독자</button>
+      </div>
+
+      <!-- 대여 사례 -->
+      <div id="tabPortfolio">
+        <div class="sec-h">
+          <div><span class="eyebrow">Portfolio</span><h2>대여 사례 관리</h2></div>
+          <button class="btn" onclick="openCaseModal()">+ 새 사례 추가</button>
+        </div>
+        <div id="pfList" class="pf-grid"></div>
+      </div>
+
+      <!-- 구독자 -->
+      <div id="tabSubs" style="display:none">
+        <div class="sec-h">
+          <div><span class="eyebrow">Subscribers</span><h2>구독자</h2></div>
+          <span id="subCount" class="muted"></span>
+        </div>
+        <div id="subList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사례 추가/편집 모달 -->
+  <div id="caseModal" class="modal-bg">
+    <div class="modal">
+      <div class="eyebrow">New Case</div>
+      <h2 style="font-family:var(--serif);font-weight:800;font-size:21px;margin:8px 0 18px">대여 사례 추가</h2>
+      <div class="field"><label class="fl">제목</label><input id="cTitle" placeholder="예) 가든 웨딩 포토부스"></div>
+      <div class="field" style="margin-top:12px"><label class="fl">설명</label><input id="cSub" placeholder="예) 아웃도어 예식 · 하루 운영"></div>
+      <div class="field" style="margin-top:12px"><label class="fl">카테고리</label>
+        <select id="cCat">
+          <option value="wedding">웨딩</option>
+          <option value="corp">기업·행사</option>
+          <option value="popup">팝업·매장</option>
+          <option value="social">소셜·파티</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:12px"><label class="fl">사진</label>
+        <div id="cDrop" class="drop" onclick="document.getElementById('cFile').click()">클릭해서 사진 선택 (JPG/PNG)</div>
+        <input id="cFile" type="file" accept="image/*" style="display:none" onchange="onFilePick(event)">
+      </div>
+      <div id="cMsg"></div>
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn ghost" style="flex:1" onclick="closeCaseModal()">취소</button>
+        <button id="cSave" class="btn" style="flex:1" onclick="saveCase()">추가하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="src/byu-db.js"></script>
+  <script>
+    var CAT = { wedding:'웨딩', corp:'기업·행사', popup:'팝업·매장', social:'소셜', store:'매장' };
+    var pickedFile = null;
+
+    function show(el,on){ document.getElementById(el).style.display = on?'':'none'; }
+    function msg(el,kind,text){ document.getElementById(el).innerHTML = text?('<div class="'+kind+'">'+text+'</div>'):''; }
+
+    /* ---- Auth ---- */
+    async function boot(){
+      var u = await byuDB.currentUser();
+      if(!u){ show('loginView',true); show('adminView',false); return; }
+      var admin = await byuDB.isAdmin();
+      if(!admin){
+        msg('liMsg','err','이 계정은 관리자가 아닙니다. Supabase에서 admins 테이블에 등록해 주세요.');
+        show('loginView',true); show('adminView',false);
+        return;
+      }
+      document.getElementById('whoEmail').textContent = u.email;
+      show('loginView',false); show('adminView',true);
+      loadPortfolio(); loadSubs();
+    }
+    async function doLogin(){
+      msg('liMsg','',''); 
+      var email=document.getElementById('liEmail').value.trim();
+      var pw=document.getElementById('liPw').value;
+      try{ await byuDB.signIn(email,pw); await boot(); }
+      catch(e){ msg('liMsg','err','로그인 실패: '+e.message); }
+    }
+    async function doLogout(){ await byuDB.signOut(); location.reload(); }
+
+    function switchTab(t){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on', x.dataset.tab===t); });
+      show('tabPortfolio', t==='portfolio'); show('tabSubs', t==='subs');
+    }
+
+    /* ---- Portfolio ---- */
+    async function loadPortfolio(){
+      var list=document.getElementById('pfList');
+      try{
+        var rows = await byuDB.listPortfolio(true);
+        if(!rows.length){ list.innerHTML='<div class="empty" style="grid-column:1/-1">아직 등록된 대여 사례가 없습니다. ‘새 사례 추가’로 첫 사례를 올려보세요.</div>'; return; }
+        list.innerHTML = rows.map(function(r){
+          var bg = r.image_url ? 'background-image:url('+r.image_url+')' : '';
+          return '<div class="pf"><div class="thumb" style="'+bg+'"><span class="tag">'+(CAT[r.category]||r.category)+'</span></div>'
+            +'<div class="b"><h4>'+esc(r.title)+'</h4>'+(r.subtitle?'<p>'+esc(r.subtitle)+'</p>':'')
+            +'<div class="row"><span class="toggle '+(r.published?'pub':'')+'" onclick="togglePub(\''+r.id+'\','+(!r.published)+')">'+(r.published?'● 게시중':'○ 숨김')+'</span>'
+            +'<button class="del" onclick="delCase(\''+r.id+'\')">삭제</button></div></div></div>';
+        }).join('');
+      }catch(e){ list.innerHTML='<div class="empty" style="grid-column:1/-1">불러오기 오류: '+e.message+'</div>'; }
+    }
+    async function togglePub(id,val){ try{ await byuDB.updatePortfolio(id,{published:val}); loadPortfolio(); }catch(e){ alert(e.message); } }
+    async function delCase(id){ if(!confirm('이 사례를 삭제할까요?')) return; try{ await byuDB.removePortfolio(id); loadPortfolio(); }catch(e){ alert(e.message); } }
+
+    function openCaseModal(){ pickedFile=null; document.getElementById('cTitle').value=''; document.getElementById('cSub').value=''; document.getElementById('cCat').value='wedding'; document.getElementById('cDrop').className='drop'; document.getElementById('cDrop').textContent='클릭해서 사진 선택 (JPG/PNG)'; msg('cMsg','',''); document.getElementById('caseModal').classList.add('show'); }
+    function closeCaseModal(){ document.getElementById('caseModal').classList.remove('show'); }
+    function onFilePick(e){ pickedFile=e.target.files[0]; if(pickedFile){ var d=document.getElementById('cDrop'); d.className='drop has'; d.textContent='✓ '+pickedFile.name; } }
+    async function saveCase(){
+      var title=document.getElementById('cTitle').value.trim();
+      if(!title){ msg('cMsg','err','제목을 입력해 주세요.'); return; }
+      var btn=document.getElementById('cSave'); btn.disabled=true; btn.textContent='저장 중…';
+      try{
+        var imageUrl=null;
+        if(pickedFile) imageUrl = await byuDB.uploadImage(pickedFile);
+        await byuDB.addPortfolio({ title:title, subtitle:document.getElementById('cSub').value.trim(), category:document.getElementById('cCat').value, image_url:imageUrl, published:true });
+        closeCaseModal(); loadPortfolio();
+      }catch(e){ msg('cMsg','err','저장 실패: '+e.message); }
+      finally{ btn.disabled=false; btn.textContent='추가하기'; }
+    }
+
+    /* ---- Subscribers ---- */
+    async function loadSubs(){
+      var box=document.getElementById('subList');
+      try{
+        var rows = await byuDB.listSubscribers();
+        document.getElementById('subCount').textContent = rows.length+'명';
+        if(!rows.length){ box.innerHTML='<div class="empty">아직 구독자가 없습니다.</div>'; return; }
+        box.innerHTML = '<table><thead><tr><th>매장</th><th>이메일</th><th>플랜</th><th>상태</th><th>체험종료</th><th>라이선스</th><th>가입일</th></tr></thead><tbody>'
+          + rows.map(function(s){
+            return '<tr><td><b>'+esc(s.store_name||'')+'</b></td><td>'+esc(s.email||'')+'</td><td>'+(s.plan||'')+'</td>'
+              +'<td><span class="badge '+s.status+'">'+({trial:'무료체험',active:'구독중',canceled:'해지'}[s.status]||s.status)+'</span></td>'
+              +'<td>'+fmtD(s.trial_ends_at)+'</td><td class="mono" style="font-size:12px">'+esc(s.license||'')+'</td><td>'+fmtD(s.created_at)+'</td></tr>';
+          }).join('') + '</tbody></table>';
+      }catch(e){ box.innerHTML='<div class="empty">불러오기 오류: '+e.message+'</div>'; }
+    }
+
+    function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+    function fmtD(iso){ if(!iso) return '-'; var d=new Date(iso); return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate(); }
+
+    document.getElementById('caseModal').addEventListener('click',function(e){ if(e.target===this) closeCaseModal(); });
+    boot();
+  </script>
+</body>
+</html>
