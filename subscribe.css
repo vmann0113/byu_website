@@ -15,8 +15,8 @@
   --ink-dark: #14110e;
   --ok: #1f9d57;
   --warn: #c98a1a;
-  --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-  --serif: 'Montserrat', sans-serif;
+  --mono: 'JetBrains Mono', 'Noto Sans KR', 'SF Mono', Menlo, monospace;
+  --serif: 'Montserrat', 'Noto Sans KR', sans-serif;
   --sans: 'Noto Sans KR', -apple-system, sans-serif;
   --radius: 18px;
   --shadow-sm: 0 2px 8px rgba(40,30,20,0.05);
@@ -90,20 +90,20 @@ a { color: inherit; text-decoration: none; }
 .nav-cta .link { font-size: 14.5px; font-weight: 600; }
 
 /* ---- Hero ---- */
-.hero { padding: 86px 0 70px; position: relative; }
+.hero { padding: 86px 0 70px; position: relative; overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
 .hero h1 {
-  font-family: var(--serif); font-weight: 800; font-size: 58px; line-height: 1.04;
-  letter-spacing: -0.02em; margin: 22px 0 0; text-wrap: balance;
+  font-family: var(--sans); font-weight: 900; font-size: 46px; line-height: 1.2;
+  letter-spacing: -0.02em; margin: 22px 0 0; text-wrap: balance; word-break: keep-all;
 }
-.hero h1 em { font-style: italic; color: var(--accent); }
+.hero h1 em { font-style: normal; color: var(--accent); white-space: nowrap; }
 .hero .lead { font-size: 18.5px; color: var(--ink-2); margin-top: 24px; max-width: 30em; text-wrap: pretty; }
 .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
 .hero-note { font-size: 13.5px; color: var(--ink-3); margin-top: 18px; display: flex; align-items: center; gap: 8px; }
 .hero-note b { color: var(--ink-2); font-weight: 600; }
 
 /* hero visual — stylized kiosk */
-.kioskart { position: relative; aspect-ratio: 4/5; border-radius: 26px; overflow: hidden;
+.kioskart { position: relative; aspect-ratio: 4/5; border-radius: 26px; overflow: visible;
   background: radial-gradient(120% 90% at 70% 10%, #2a3350 0%, #14110e 70%);
   box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: center; }
 .kioskart .frame { width: 78%; aspect-ratio: 3/4; border-radius: 18px; background: #0b0f1a; border: 1px solid rgba(255,255,255,0.1);
@@ -116,11 +116,11 @@ a { color: inherit; text-decoration: none; }
 @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.97); } }
 .kioskart .badge-float {
   position: absolute; background: #fff; border-radius: 14px; padding: 13px 16px; box-shadow: var(--shadow);
-  display: flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 600; white-space: nowrap;
 }
 .kioskart .badge-float .ic { width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-2); display: flex; align-items: center; justify-content: center; font-size: 15px; }
-.badge-float.b1 { top: 30px; left: -18px; }
-.badge-float.b2 { bottom: 40px; right: -20px; }
+.badge-float.b1 { top: 30px; left: 8px; }
+.badge-float.b2 { bottom: 40px; right: 8px; }
 
 /* ---- Section ---- */
 .section { padding: 78px 0; }
