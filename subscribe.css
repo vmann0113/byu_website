@@ -15,9 +15,9 @@
   --ink-dark: #14110e;
   --ok: #1f9d57;
   --warn: #c98a1a;
-  --mono: 'JetBrains Mono', 'Noto Sans KR', 'SF Mono', Menlo, monospace;
-  --serif: 'Montserrat', 'Noto Sans KR', sans-serif;
-  --sans: 'Noto Sans KR', -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'Noto Sans KR', 'Malgun Gothic', 'SF Mono', Menlo, monospace;
+  --serif: 'Montserrat', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --sans: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, sans-serif;
   --radius: 18px;
   --shadow-sm: 0 2px 8px rgba(40,30,20,0.05);
   --shadow: 0 18px 50px rgba(60,40,25,0.10);

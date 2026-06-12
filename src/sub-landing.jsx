@@ -4,8 +4,9 @@ function Nav({ go }) {
   return (
     <nav className="nav">
       <div className="wrap nav-inner">
-        <Logo onClick={() => go('landing')} />
+        <Logo onClick={() => { window.location.href = 'index.html'; }} />
         <div className="nav-links">
+          <a href="index.html">홈</a>
           <a href="#features">기능</a>
           <a href="#how">도입 절차</a>
           <a href="#pricing">요금</a>
@@ -25,7 +26,7 @@ function Hero({ go }) {
       <div className="wrap hero-grid">
         <div>
           <span className="pill"><span className="dot"></span>30일 무료 체험 · 카드 등록 없이 시작</span>
-          <h1>매장에 두는<br /><em>포토부스</em>, 구독으로<br />간편하게.</h1>
+          <h1>매장에 두는 <em>포토부스</em>,<br />구독으로 시작하세요.</h1>
           <p className="lead">
             설치 한 번이면 끝나는 셀프 포토부스 프로그램. 촬영·인화·QR 공유부터
             원격 관리까지, byU가 매장 운영을 대신 챙깁니다.
@@ -176,7 +177,7 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="wrap foot-inner">
-        <Logo />
+        <Logo onClick={() => { window.location.href = 'index.html'; }} />
         <div className="fl">
           <a href="#features">기능</a>
           <a href="#pricing">요금</a>

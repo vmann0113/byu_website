@@ -5,8 +5,8 @@ function AuthShell({ go, children }) {
     <div className="auth-page">
       <nav className="nav">
         <div className="wrap nav-inner">
-          <Logo onClick={() => go('landing')} />
-          <a className="link" style={{ fontSize: 14, color: 'var(--ink-2)' }} onClick={() => go('landing')}>← 홈으로</a>
+          <Logo onClick={() => { window.location.href = 'index.html'; }} />
+          <a className="link" style={{ fontSize: 14, color: 'var(--ink-2)' }} onClick={() => go('landing')}>← 구독 안내</a>
         </div>
       </nav>
       <div className="auth-body">{children}</div>
